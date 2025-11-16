@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KeyZen — Neon Cyberpunk Typing Trainer</title>
+  <meta name="description" content="KeyZen — Neon cyberpunk typing trainer (local, full front-end prototype)" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- CDN: Three.js & Chart.js (used for the 3D keyboard and charts) -->
+  <script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header panel">
+      <div class="brand">
+        <div class="logo">KZ</div>
+        <div>
+          <div class="title">KeyZen</div>
+          <div class="subtitle">Neon cyberpunk typing trainer</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <select id="modeSelect" title="Mode">
+          <option value="lesson">Lesson</option>
+          <option value="timed">Timed</option>
+          <option value="zen">Zen (Endless)</option>
+          <option value="code">Code Zen</option>
+          <option value="story">Quote/Story</option>
+        </select>
+
+        <select id="levelSelect" title="Level"></select>
+
+        <select id="durationSelect" title="Duration">
+          <option value="30">30s</option>
+          <option value="60" selected>60s</option>
+          <option value="120">120s</option>
+        </select>
+
+        <button id="startBtn" class="btn neon">Start</button>
+        <button id="resetBtn" class="btn ghost">Reset</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="left">
+        <div class="panel board">
+          <div class="board-top small">
+            <div>Mode: <span id="modeLabel">Lesson</span></div>
+            <div class="small">Sound:
+              <select id="soundPack">
+                <option value="mech">Mechanical</option>
+                <option value="sci">Sci-Fi</option>
+                <option value="off">Off</option>
+              </select>
+              <input id="vol" type="range" min="0" max="1" step="0.05" value="0.30" />
+            </div>
+          </div>
+
+          <div id="quote" class="quote">Press <strong>Start</strong> to begin a KeyZen session.</div>
+
+          <input id="typing" class="typing" placeholder="Start typing after pressing Start…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" disabled />
+
+          <div class="stats">
+            <div class="stat">
+              <div class="label">Net WPM</div>
+              <div class="value" id="wpm">0.0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Accuracy</div>
+              <div class="value" id="acc">100%</div>
+            </div>
+            <div class="stat">
+              <div class="label">Errors</div>
+              <div class="value" id="errs">0</div>
+            </div>
+            <div class="stat">
+              <div class="label">Time</div>
+              <div class="value" id="time">0.0s</div>
+            </div>
+          </div>
+
+          <div class="session-actions small">
+            <div>Best this mode/level: <strong id="bestLabel">—</strong></div>
+            <div>XP <strong id="xpVal">0</strong></div>
+            <div class="xpbar"><i id="xpBar"></i></div>
+          </div>
+        </div>
+
+        <div class="panel results-panel" id="resultsPanel" hidden>
+          <h3>Last session</h3>
+          <div id="lastSession"></div>
+          <div style="margin-top:8px">
+            <button id="exportBtn" class="btn ghost">Export Data</button>
+            <button id="importBtn" class="btn ghost">Import Data</button>
+            <input id="importFile" type="file" accept="application/json" style="display:none" />
+            <button id="clearBtn" class="btn ghost">Clear Data</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="panel" id="threePanel">
+          <div class="panel-header">3D Keyboard</div>
+          <div id="threewrap"><canvas id="threecanvas"></canvas></div>
+        </div>
+
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="small">Sessions: <strong id="sessCount">0</strong></div>
+            <div class="small">Streak: <strong id="streakDisplay">0</strong> days</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="small">Badges</div>
+            <div id="badgesWrap" class="badges"></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small">Dashboard</div>
+            <canvas id="chartWpm" style="height:140px;margin-top:8px"></canvas>
+            <canvas id="chartAcc" style="height:140px;margin-top:8px"></canvas>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button id="downloadBtn" class="btn">Download HTML</button>
+            <button id="resetLocalBtn" class="btn ghost">Reset Local</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer small panel">KeyZen — Neon prototype (local). Want server sync? Ask and I’ll scaffold backend.</footer>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/three-init.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
